@@ -1,0 +1,8 @@
+{
+  "name": "messaggi-accessibili",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node server.js", "utente": "node aggiungi-utente.js" },
+  "dependencies": { "express": "^4.21.0", "web-push": "^3.6.7" },
+  "engines": { "node": ">=18" }
+}

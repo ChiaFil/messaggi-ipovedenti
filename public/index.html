@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it" data-tema="giallo-nero">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Messaggi</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icona-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header>
+  <button id="indietro" hiddenaria-label="Indietro">←</button>
+  <h1 id="titolo">Messaggi</h1>
+  <button id="apriImpostazioni" aria-label="Aspetto: colori e carattere">Aa</button>
+</header>
+<div id="avviso" role="alert" hidden></div>
+
+<main>
+  <section id="accesso" hidden>
+    <form id="formAccesso">
+      <label for="codice">Scrivi il tuo codice</label>
+      <input id="codice" inputmode="numeric" autocomplete="off" required>
+      <button>Entra</button>
+    </form>
+  </section>
+
+  <section id="contatti" hidden>
+    <button id="apriTrascrivi">📝 Trascrivi (TV, voci)</button>
+    <button id="attivaNotifiche">Attiva notifiche</button>
+    <div id="lista"></div>
+  </section>
+
+  <section id="chat" hidden>
+    <div id="messaggi" aria-live="polite"></div>
+    <div id="scrivi">
+      <label for="testo">Messaggio</label>
+      <textarea id="testo" rows="3" maxlength="4000"></textarea>
+      <div class="riga">
+        <button id="parla" aria-pressed="false">🎤 Parla</button>
+        <button id="invia">Invia ➤</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="trascrivi" hidden>
+    <div id="trascritto"></div>
+    <div class="riga comandi">
+      <button id="ascolta" aria-pressed="false">▶ Avvia</button>
+      <button id="cancella">Cancella</button>
+    </div>
+  </section>
+
+  <section id="impostazioni" hidden>
+    <h2>Colori</h2>
+    <div id="temi">
+      <button data-t="nero-bianco">Nero su bianco</button>
+      <button data-t="bianco-nero">Bianco su nero</button>
+      <button data-t="giallo-nero">Giallo su nero</button>
+      <button data-t="giallo-blu">Giallo su blu</button>
+      <button data-t="verde-nero">Verde su nero</button>
+    </div>
+    <h2>Grandezza carattere</h2>
+    <div class="riga">
+      <button id="meno">A −</button>
+      <button id="piu">A +</button>
+    </div>
+    <input id="cursore" type="range" min="20" max="160" step="2" aria-label="Grandezza carattere">
+    <p id="misura" aria-live="polite"></p>
+    <p id="prova">Ciao!</p>
+    <button id="esci">Esci dall'account</button>
+  </section>
+</main>
+<dialog id="schermo" aria-label="Messaggio a tutto schermo">
+  <button id="chiudiSchermo">✕ Chiudi</button>
+  <p id="testoSchermo"></p>
+  <button id="rispondi">✎ Rispondi</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
