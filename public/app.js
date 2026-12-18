@@ -104,9 +104,9 @@ function chiudiSchermo() {
 }
 $('chiudiSchermo').onclick = chiudiSchermo;
 $('rispondi').onclick = () => {
-  $('schermo').append($('scrivi'));
+  $('schermo').insertBefore($('scrivi'), $('barraSchermo'));
   $('rispondi').hidden = true;
-  $('scrivi').scrollIntoView();
+  $('testo').focus();
 };
 
 async function caricaMessaggi() {
