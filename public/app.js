@@ -49,7 +49,9 @@ function mostra(p) {
   for (const s of sezioni) $(s).hidden = s !== p;
   fermaTrascrizione();
   $('indietro').hidden = !['chat', 'trascrivi', 'impostazioni'].includes(p);
-  $('apriImpostazioni').hidden = p === 'impostazioni';
+  $('apriImpostazioni').hidden = p !== 'contatti';
+  $('titolo').hidden = p === 'trascrivi';
+  document.body.dataset.pagina = p;
   $('titolo').textContent = p === 'chat' ? con.nome : p === 'impostazioni' ? 'Aspetto' : p === 'trascrivi' ? 'Trascrivi' : 'Messaggi';
 }
 function avvisa(testo, ms = 8000) {
@@ -225,7 +227,7 @@ async function avviaTrascrizione() {
   r.onresult = e => {
     const sentito = Array.from(e.results, x => x[0].transcript).join('');
     $('trascritto').textContent = (base + ' ' + sentito).trim().slice(-5000);
-    document.querySelector('main').scrollTop = 1e9;
+    $('trascritto').scrollTop = 1e9;
   };
   r.onerror = e => { if (!['no-speech', 'aborted'].includes(e.error)) errore(); };
   r.onend = () => { base = $('trascritto').textContent; try { r.start(); } catch { errore(); } };

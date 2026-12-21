@@ -57,3 +57,23 @@ dialog[open] { display:flex; flex-direction:column; }
 #scrivi { flex:0 0 auto; }
 #barraSchermo { flex:0 0 auto; flex-wrap:nowrap; padding-top:8px; border-top:4px solid; }
 #barraSchermo button { flex:1; width:auto; margin:0; font-size:30px; min-height:56px; }
+
+/* Pagine Trascrivi e Chat: più spazio possibile al testo, pulsanti piccoli in fondo */
+main { min-height:0; }
+body[data-pagina="chat"] main, body[data-pagina="trascrivi"] { }
+body[data-pagina="chat"] main, body[data-pagina="trascrivi"] main { display:flex; flex-direction:column; overflow:hidden; padding:4px 8px; }
+#chat, #trascrivi { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+#messaggi, #trascritto { flex:1 1 auto; min-height:0; overflow-y:auto; margin:0 0 6px; }
+#trascritto { padding:0 .1em; }
+.comandi { position:static; flex:0 0 auto; flex-wrap:nowrap; padding:6px 0 0; }
+.comandi button, #scrivi button { font-size:30px; min-height:56px; margin:0; width:auto; }
+#scrivi { flex:0 0 auto; }
+#scrivi .riga { flex-wrap:nowrap; }
+#scrivi label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+#testo { height:min(2.6em, 38vh); margin:0 0 6px; resize:none; }
+body:not([data-pagina="contatti"]):not([data-pagina="accesso"]) header { padding:4px 8px; border-bottom-width:3px; }
+body:not([data-pagina="contatti"]):not([data-pagina="accesso"]) header button { font-size:30px; min-height:52px; }
+body:not([data-pagina="contatti"]):not([data-pagina="accesso"]) h1 { font-size:30px; min-width:0; }
+#apriImpostazioni { padding:.2em .35em; }
+#apriImpostazioni svg { display:block; }
+@media (max-height:520px) { #testo { height:20vh; min-height:1.4em; } #messaggi { min-height:30vh; } }
